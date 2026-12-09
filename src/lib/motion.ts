@@ -36,3 +36,5 @@ export const SCROLL_START = "top 85%";
 export const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 export const FULL_MOTION_QUERY = "(prefers-reduced-motion: no-preference)";
 export const FINE_POINTER_QUERY = "(hover: hover) and (pointer: fine)";
+/** Where sections may enter in 3D (Depth): large screens with a mouse. Keep in sync with `.scene-space`. */
+export const DEPTH_3D_QUERY = "(min-width: 48rem) and (hover: hover) and (pointer: fine)";

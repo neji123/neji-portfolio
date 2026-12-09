@@ -284,9 +284,12 @@
   }
 
   /* The perspective space a section's content tilts in from (Depth). */
-  .scene-space {
-    perspective: var(--scene-perspective);
-    perspective-origin: 50% 0%;
+  /* Large screens with a mouse only: phones get a flat rise (see DEPTH_3D_QUERY in lib/motion). */
+  @media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
+    .scene-space {
+      perspective: var(--scene-perspective);
+      perspective-origin: 50% 0%;
+    }
   }
 
   /* The current stop breathes; reduced motion holds it still. */
