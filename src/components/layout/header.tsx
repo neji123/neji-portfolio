@@ -21,8 +21,9 @@ export async function Header({ locale }: HeaderProps) {
   const name = profile[locale].name;
   const items: NavItem[] = sectionIds.map((id) => ({ href: `#${id}`, label: tNav(id) }));
 
+  // Touch screens: no backdrop blur. Over the WebGL globe, iOS 26 has to redo it on every frame.
   return (
-    <header className="sticky top-0 z-40 bg-ground/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 bg-ground/95 pointer-fine:bg-ground/80 pointer-fine:backdrop-blur-md">
       <div className="flex h-header items-center justify-between gap-6 px-gutter">
         <a
           href="#top"

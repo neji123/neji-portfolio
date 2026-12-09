@@ -281,6 +281,20 @@
       filter: blur(28px);
       pointer-events: none;
     }
+
+    /*
+     * Touch screens: no filter. iOS 26 WebKit paints blur filters on the CPU, and these pools
+     * are as tall as whole sections (Contact, the timeline): it falls behind and leaves the
+     * page from Certifications down as flat blocks. A blurred box-shadow is painted once with
+     * the content instead, and gives the same soft edge.
+     */
+    @media (pointer: coarse) {
+      &::before {
+        inset: -0.5rem -0.75rem;
+        filter: none;
+        box-shadow: 0 0 28px 14px var(--veil);
+      }
+    }
   }
 
   /* The perspective space a section's content tilts in from (Depth). */
@@ -615,6 +629,12 @@
       0 1px 0 0 rgb(255 255 255 / 0.05) inset,
       0 32px 64px -32px rgb(3 8 15 / 0.9);
     backdrop-filter: blur(18px) saturate(1.1);
+
+    /* Touch screens: frosted glass over the live WebGL globe is re-blurred every frame; go solid. */
+    @media (pointer: coarse) {
+      background: rgb(20 38 61 / 0.92);
+      backdrop-filter: none;
+    }
 
     &::before {
       content: "";
